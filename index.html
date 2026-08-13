@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Password Strength Analyzer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="network"></canvas>
+
+<main class="app">
+  <h1 class="vault">Password Strength Analyzer</h1>
+  <div class="eyebrow">Secure Access</div>
+  <p class="sub">Check how strong your password really is — length, complexity, and uniqueness, all in your browser.</p>
+
+  <div class="card check-card">
+    <div class="display-label">Enter Password</div>
+
+    <div class="display check-display">
+      <input type="password" id="checkInput" class="check-input" placeholder="Type or paste a password" autocomplete="off" spellcheck="false" autocapitalize="off">
+      <div class="display-actions">
+        <button id="checkToggleBtn" class="icon-btn" aria-label="Show password" title="Show password">
+          <svg id="checkEyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M1.5 12S5 5 12 5s10.5 7 10.5 7-3.5 7-10.5 7S1.5 12 1.5 12Z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="strength-row">
+      <div class="strength-bar"><div id="checkStrengthFill" class="fill"></div></div>
+      <span id="checkStrengthLabel" class="strength-label">—</span>
+    </div>
+
+    <ul class="criteria" id="criteria">
+      <li data-key="len"><span class="dot"></span>12+ characters</li>
+      <li data-key="lc"><span class="dot"></span>Lowercase letter</li>
+      <li data-key="uc"><span class="dot"></span>Uppercase letter</li>
+      <li data-key="dig"><span class="dot"></span>Number</li>
+      <li data-key="sym"><span class="dot"></span>Symbol</li>
+      <li data-key="pattern"><span class="dot"></span>No obvious pattern</li>
+      <li data-key="common"><span class="dot"></span>Not a common password</li>
+      <li data-key="reuse"><span class="dot"></span>Not reused by you</li>
+    </ul>
+
+    <div class="entropy-row" id="entropyRow">
+      <span>Estimated crack time (offline attack)</span>
+      <span id="crackTime" class="crack-time">—</span>
+    </div>
+
+    <div class="alert" id="commonAlert">⚠ This is one of the most common passwords in the world — change it immediately.</div>
+    <div class="alert" id="reuseAlert">⚠ You've saved this exact password before. Reusing passwords is risky — pick a new one.</div>
+
+    <div class="actions-row">
+      <button id="suggestBtn" class="generate secondary">Suggest Stronger Alternatives</button>
+      <button id="markUsedBtn" class="generate">Save as Used Password</button>
+    </div>
+
+    <div class="suggestions" id="suggestions"></div>
+
+    <p class="check-note">Analyzed entirely in your browser — nothing is sent anywhere. "Save as Used" stores only a one-way cryptographic hash of the password on this device, so it can be recognized again later without ever being stored in plain text.</p>
+    <button id="clearHistoryBtn" class="link-btn">Clear saved password history</button>
+  </div>
+
+  <p class="footnote">Powered locally by <code>crypto.subtle</code> &amp; <code>crypto.getRandomValues()</code> — nothing leaves your browser. Click a suggestion to copy it.</p>
+</main>
+
+<div class="toast" id="toast">Copied to clipboard</div>
+
+<script src="script.js"></script>
+</body>
+</html>
